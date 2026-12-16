@@ -1,0 +1,39 @@
+name: Harbor checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  viewer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check bundled code and license notices
+        run: |
+          (cd Client && npm ci --ignore-scripts && npm run build)
+          git diff --exit-code -- Web/app.js Client/NOTICE.txt
+      - name: Test private bridge
+        run: cd Bridge && npm ci --ignore-scripts && npm test
+      - name: Run headless desktop tests
+        run: |
+          cd Tests
+          npm ci --ignore-scripts
+          ./node_modules/.bin/playwright install --with-deps --only-shell chromium webkit
+          npm test
+  archive:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: swiftc iOS/Harbor/MacAddress.swift Tests/address.swift -o "$RUNNER_TEMP/address" && "$RUNNER_TEMP/address"
+      - run: ./tools/check-archive.sh

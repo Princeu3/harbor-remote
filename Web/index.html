@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#edf3ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Harbor Remote</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head><body>
+<main id="home">
+<section class="panel">
+<header>
+<div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#354fda"/><path fill="white" d="M16 5 6 19h10zm2 3v11h7zM5 21h22l-4 5H9z"/></svg>Harbor</div>
+<button class="icon" id="help" aria-label="Connection help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 3.7 2.3c-1 .6-1.3 1-1.3 2M12 16.5v.1"/></svg></button>
+</header>
+<div class="detail">
+<div class="computer" aria-hidden="true">
+<svg viewBox="0 0 100 56" width="88"><defs>
+<linearGradient id="body"><stop stop-color="#979fae"/><stop offset=".09" stop-color="#ccd2d9"/><stop offset=".78" stop-color="#dce1e6"/><stop offset=".93" stop-color="#cdd2d7"/><stop offset="1" stop-color="#9099a3"/></linearGradient>
+<linearGradient id="top" x2=".2" y2="1"><stop stop-color="#f5f6fa"/><stop offset="1" stop-color="#d5dbe2"/></linearGradient>
+</defs><ellipse cx="50" cy="48" rx="39" ry="3" fill="#303647"/><path fill="url(#body)" d="M6 24h88v17q0 7-13 7H19Q6 48 6 41Z"/>
+<path fill="url(#top)" stroke="#e5e9ef" d="M7 22 20 9Q22 6 30 6h40q8 0 10 3l13 13q4 6-11 6H18Q3 28 7 22Z"/>
+<rect fill="#252833" x="21" y="36" width="7" height="2.6" rx="1"/><rect fill="#252833" x="33" y="36" width="7" height="2.6" rx="1"/><circle cx="71" cy="37" r="1" fill="white"/><circle cx="78" cy="37" r="2" fill="#303542"/></svg>
+</div>
+<h1>Connect to your Mac</h1>
+<p class="sub" id="route">Select your Mac’s Tailscale address.</p>
+<form id="login" autocomplete="off">
+<div id="address" hidden>
+<div class="pair"><label for="host">Tailscale IPv4</label><button type="button" id="saved">Saved Macs</button></div>
+<input id="host" type="text" placeholder="100.x.x.x" inputmode="decimal" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="15" autocomplete="off">
+</div>
+<label for="username">Mac username</label>
+<input id="username" placeholder="Account name" required autocapitalize="off" spellcheck="false" autocorrect="off" maxlength="63" autocomplete="off">
+<label for="password">Mac password</label>
+<div class="pass"><input type="password" id="password" required placeholder="Enter your password" maxlength="63" autocomplete="off" enterkeyhint="go">
+<button type="button" id="eye" class="icon" aria-label="Show password"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path id="slash" d="M4 4l16 16"/></svg></button></div>
+<p id="error" role="alert" hidden></p>
+<button id="connect" type="submit" disabled><span>Connect</span><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+</form>
+<div class="note"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></svg>Passwords aren’t saved by Harbor</div>
+<div class="links"><button id="demo">Try the demo</button><button id="guide">Setup guide</button></div>
+</div>
+</section>
+</main>
+<section id="session" hidden>
+<div class="bar"><span class="dot"></span><span id="peer">Mac</span><span class="spacer"></span><button id="view" aria-pressed="false">View only</button><button id="disconnect">Disconnect</button></div>
+<div id="stage"><div id="display"></div><div id="pad" hidden></div>
+<svg id="point" viewBox="0 0 23 30" hidden><path d="M2 2L2 25L8 19L13 29L18 26L13 17H22Z" fill="white" stroke="#101420" stroke-width="1.5"/></svg></div>
+<section id="tray" class="tray" hidden>
+<div class="row"><strong>Dock</strong><select id="dockEdge" aria-label="Dock position"><option value="bottom">Bottom</option><option value="left">Left</option><option value="right">Right</option></select><button id="size" aria-label="Toggle Dock magnification">2×</button><span class="spacer"></span><button id="left" aria-label="Scroll Dock left">‹</button><button id="right" aria-label="Scroll Dock right">›</button><button id="closeDock">Done</button></div>
+<div id="strip"><canvas id="dockImage" aria-label="Magnified live Dock. Swipe sideways and tap an app."></canvas></div>
+</section>
+<div id="extras" class="tools extra" hidden>
+<button id="center">Recenter</button><button id="rightClick">Right click</button><button id="pan" aria-pressed="false">Pan</button><button id="zoom">Fit</button><button id="switch" aria-label="Switch apps">⌘ Tab</button><button id="more" aria-label="Remote controls help">Help</button>
+</div>
+<div id="keys" class="tools extra" hidden>
+<button data-key="65307">esc</button><button data-key="65289">tab</button><button data-mod="65515" aria-label="Command" aria-pressed="false">⌘</button><button data-mod="65507" aria-pressed="false">ctrl</button>
+<button data-mod="65513" aria-pressed="false">⌥</button><button data-mod="65505" aria-pressed="false">⇧</button>
+<button data-key="65361">←</button><button data-key="65362">↑</button><button data-key="65364">↓</button><button data-key="65363">→</button>
+<button data-key="65288">⌫</button><button data-key="65293">Return</button>
+<button data-cmd="f">Find</button><button data-cmd="l">Address</button><button data-cmd="a">Select all</button><button data-cmd="c">Copy</button><button data-cmd="v">Paste</button><button data-cmd="z">Undo</button>
+</div>
+<input id="type" aria-label="Type on the Mac" autocomplete="off" autocapitalize="off" spellcheck="false" autocorrect="off" enterkeyhint="go">
+<div class="tools primary">
+<button id="dock" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="3"/><path stroke-width="3" d="M7 11v2m5-2v2m5-2v2"/></svg>Dock</button>
+<button id="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Spotlight</button>
+<button id="keyboard" aria-label="Keyboard" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="3"/><path d="M5 9h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M5 12h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M8 15h8"/></svg>Keyboard</button>
+<button id="track" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 3 20 14l-7 1-3 7Z"/></svg>Trackpad</button>
+<button id="options" aria-pressed="false"><svg viewBox="0 0 24 24"><path stroke-width="4" d="M5 12h.01M12 12h.01M19 12h.01"/></svg>More</button>
+</div>
+</section>
+<dialog id="library">
+<div class="pair"><h2>Saved Macs</h2><button id="closeLibrary">Done</button></div>
+<p>Save a name, address and account on this device. Enter a password each time you connect.</p>
+<div id="list"></div>
+<form id="store"><label for="label">Mac name</label><input id="label" placeholder="Office Mac" required maxlength="42">
+<label for="addressBook">Tailscale IPv4</label><input id="addressBook" placeholder="100.x.x.x" inputmode="decimal" maxlength="15" required>
+<label for="account">Mac username</label><input id="account" required maxlength="63" autocorrect="off" autocapitalize="off" spellcheck="false">
+<p role="alert" id="problem"></p><button class="solid">Save and select</button></form>
+</dialog>
+<dialog id="tips"><h2>Set up your Mac</h2>
+<p>1. On your Mac, open System Settings → General → Sharing. Turn on Screen Sharing and allow your account.</p>
+<p>2. Sign in to Tailscale on both devices. Confirm the Mac is online and copy its IPv4 address from the Tailscale app. Check the address before every connection.</p>
+<p>3. Use your Mac account name and lock screen password. The browser edition connects only to the Mac hosting the bridge.</p>
+<h3>Open an app</h3>
+<p>Tap Dock, choose its edge and swipe to an icon. Tap the magnification button to change the crop. For a hidden Dock, move the pointer to the screen edge first.</p>
+<p>Or tap Spotlight, type an app name and press Go. Spotlight uses ⌘ Space on your Mac.</p>
+<h3>Move and type</h3>
+<p>Tap to click. In Trackpad mode, slide to move the pointer and tap to click. Two fingers scroll. Tap More for zoom, pan, recenter and app switching.</p>
+<p>Swipe the keyboard toolbar for Find, Address and Paste. Paste uses your Mac’s clipboard. View only blocks remote input.</p>
+<h3>Privacy</h3>
+<p>Use only with a trusted Mac over an active private VPN. The address alone cannot prove a device’s identity. Screen Sharing can show your activity on the Mac’s display. Harbor has no analytics or cloud accounts. Saved Macs stay in local app preferences. Remove them in Saved Macs.</p>
+<details><summary>Open source licenses</summary><pre id="notice"></pre></details>
+<button id="done">Done</button></dialog>
+</body></html>

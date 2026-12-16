@@ -1,0 +1,19 @@
+{
+  "name": "harbor-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Private HTTP and WebSocket transport for the Harbor browser client",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "local": "node server.js --local",
+    "test": "node --test test.js",
+    "tailscale": "node server.js --tailscale"
+  },
+  "dependencies": {
+    "ws": "8.23.3"
+  }
+}

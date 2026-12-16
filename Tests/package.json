@@ -1,0 +1,14 @@
+{
+  "name": "harbor-tests",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node onboarding.cjs && node desktop.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "commonjs",
+  "dependencies": {
+    "playwright": "1.66.0",
+    "ws": "8.23.3"
+  }
+}

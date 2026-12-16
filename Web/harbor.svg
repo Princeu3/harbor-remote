@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 900 700" width="900" height="700">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#a1bcf6"/><stop offset=".42" stop-color="#e0e2ff"/>
+      <stop offset=".74" stop-color="#ffccb6"/><stop offset="1" stop-color="#ffe9c3"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#fff8ce"/><stop offset=".45" stop-color="#ffe4b6" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#ffddb7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#ff8659"/><stop offset="1" stop-color="#ffbd65"/>
+    </linearGradient>
+    <linearGradient id="lake" x2="0" y2="1">
+      <stop stop-color="#ffe1cb"/><stop offset=".13" stop-color="#adc7f6"/>
+      <stop offset=".54" stop-color="#618bea"/><stop offset="1" stop-color="#294eb1"/>
+    </linearGradient>
+    <linearGradient id="light" x2="0" y2="1">
+      <stop stop-color="#fff0bd"/><stop offset=".35" stop-color="#ffc5ae"/>
+      <stop offset="1" stop-color="#ffa3a8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="haze" x2="0" y2="1">
+      <stop stop-color="#736dc0"/><stop offset="1" stop-color="#baa8e4"/>
+    </linearGradient>
+    <linearGradient id="sail" x2=".95" y2=".25">
+      <stop stop-color="#fff"/><stop offset=".77" stop-color="#fff9e6"/><stop offset="1" stop-color="#ffe3be"/>
+    </linearGradient>
+    <path id="pine" d="M0 0-10 1l5-7-5 1 6-10-4 2 5-11-3 2 4-10-2 1 4-16 4 16-2-1 4 10-3-2 5 10-4-1 6 10-5-1 6 8z"/>
+    <g id="stand">
+      <use xlink:href="#pine" transform="translate(0 0) scale(.76 .86)"/>
+      <use xlink:href="#pine" transform="translate(9 0) scale(.65 .68)"/>
+      <use xlink:href="#pine" transform="translate(18 0) scale(1 1.27)"/>
+      <use xlink:href="#pine" transform="translate(28 0) scale(.85)"/>
+      <use xlink:href="#pine" transform="translate(36 0) scale(.64 .53)"/>
+      <use xlink:href="#pine" transform="translate(44 0) scale(.7 1.1)"/>
+      <use xlink:href="#pine" transform="translate(52 0) scale(.84 .83)"/>
+      <use xlink:href="#pine" transform="translate(60 0) scale(1 .61)"/>
+    </g>
+  </defs>
+
+  <path fill="url(#sky)" d="M0 0H900V385H0Z"/>
+  <circle fill="url(#glow)" cx="540" cy="278" r="210"/>
+  <circle fill="url(#sun)" cx="540" cy="277" r="61"/>
+  <g fill="#fff5ea">
+    <path opacity=".61" d="M-8 207q129-13 158-14c39-2 68 4 118 1l104-3-103 8 42 1q-174 5-319 20ZM472 177q78-10 122-10c48 0 83-12 100-12l149-5-190 19 44-1-76 6Z"/>
+    <path opacity=".5" d="m359 213 80-10 79 2-84 4ZM583 259l95-9 142-1-59 5Z"/>
+    <path opacity=".78" d="m424 279 77-7 24 1-65 6ZM574 286l144-10-47 7Z"/>
+  </g>
+  <g fill="#383d80">
+    <path d="M358 247q12-4 19 1 4-9 17-12-12 6-16 17-9-6-20-6ZM403 224q7 0 12 5 6-7 15-6-8 2-15 10-5-6-12-9ZM338 224q8-6 17-2 1-7 12-12-8 7-11 16-8-4-18-2Z"/>
+  </g>
+
+  <!-- A high pass, then successive headlands in morning haze. -->
+  <path fill="#d49ec0" d="m238 318 62-42 27 4 29-19 12 6 56 28 31-21 19 16 10 1 42 25 22-9 12 4 29-21 19-5 42-53 30 21 46-10 68 77v59H238Z"/>
+  <path fill="#ffcfbf" d="m455 274-5 21-9-4-25 23-37 10Zm145 14 50-56-14 37-9-4-13 21-40 26Z"/>
+  <path fill="#ac96d2" d="m256 341 44-36 29 13 67-27 33 13 52 20 36 5 31 7 62-26 36 2 64-9v72H256Z"/>
+  <path fill="url(#haze)" d="m0 249 68 26 49-22 34 5 34-23 16-2 46-39 18 3 40 45 12 1 39 40 25 14 25 25 87 36 44 2 86-39 87-85 37-23 42 23 49-61 62 70v130H0Z"/>
+  <path fill="#e7c4dc" d="m247 194 18 3 40 45 12 1 39 40-51-24 18 25-51-42-2 12-22-35-16 15Z"/>
+  <path fill="#ffe5d8" d="m221 254 26-60 18 3 23 25-20-10 3 9-17-12-11 18-4-5Z"/>
+  <path fill="#676bc1" d="M0 228q109 13 179 52l59 7 77 42 51 1 69 25 76 16H0Zm900 39-93 5-67-15-47 29-23 20-69 25-30 21-49 19h378Z"/>
+  <path fill="#5555a7" d="m900 214-32-7-32-3-61 38-54 13-45 33-40 15-47 45-48 21 359 6Z"/>
+  <path fill="#9394e0" d="m837 204-45 50 5-13-74 40 7-10-84 39 18-17 20-11 37-27 54-13Z"/>
+  <path fill="#464fa7" d="M0 227c126 13 163 69 259 86 55 10 89 39 129 44l78 19H0Z"/>
+  <path fill="#3c499d" d="M900 268q-77 17-136 48c-42 18-74 7-116 28l-66 31h318Z"/>
+
+  <path fill="url(#lake)" d="M0 372H900V700H0Z"/>
+  <path fill="#808de0" opacity=".69" d="m0 372 451 1-147 8h70l-166 30L0 478Zm900 0H582l90 10-42 8 270 64Z"/>
+  <path fill="#516bcf" d="M0 384h300l-58 15 85 3-105 6 57 6-68 6-31 32-180 5Zm900 4-250 3 77 15-47 3 32 9-23 11 211 44Z"/>
+  <path fill="#354fb0" opacity=".6" d="m0 425 292 3-119 9 51 12-81 10 40 9-105 7 35 14L0 535Zm900-19-198-3 82 23-50 13 76 14-18 4 82 18 26-2Z"/>
+  <path fill="url(#light)" d="m490 373 116-1-78 5 63 3-14 4 46 3-98 3 31 4-58-1 21-6-41-1 53-4-42-4Zm30 25 78-1-46 6 35 3-85 2 49-5-67-2Zm-14 17 73-6-4 4 49 1-83 5 26 3-80 2Zm-5 18 79-5-23 6 53 1-99 6 28-6Zm12 16 79-6-30 5 27 4-86 5 41-6Zm36 19 66-4-45 6 8 4-73 4 46-7Zm-28 18 102 3-90 6 36 3-97 3 63-9Zm-30 29 91-4-42 5 80 3-147 3Zm-6 24 89-9-22 7Zm54 20 86-5-34 5 67 2-153 3Zm-100 29 123-10-41 7 157 5-125 3Zm64 23 138-7-15 7Z"/>
+  <g fill="#fff1d4">
+    <path d="m484 376 66-2 9 2-60 2Zm68 16 66 2-73 2Zm-48 8 57-1-24 3Zm30 23 53-3-28 4Zm-21 12 36-1-22 4Zm33 25 53-3-18 3Zm-35 8 40-1-25 4Zm8 42 44-3-6 3Zm33 25 52-1-35 4Z"/>
+  </g>
+
+  <!-- Pine-covered peninsulas frame the open water. -->
+  <g fill="#2a3b87">
+    <path d="M0 317q126 3 170 30l70 4 79 22 35 1 30 8-135 6L0 398Zm900-30-58 16-52 31-108 22-57 24 275 7Z"/>
+    <use xlink:href="#stand" transform="translate(154 349) scale(.87 .63)"/>
+    <use xlink:href="#stand" transform="translate(203 362) scale(.94 .71)"/>
+    <use xlink:href="#stand" transform="translate(260 371) scale(.6 .52)"/>
+    <use xlink:href="#stand" transform="translate(295 377) scale(.53 .39)"/>
+    <use xlink:href="#stand" transform="translate(324 380) scale(.46 .27)"/>
+    <use xlink:href="#stand" transform="translate(700 360) scale(.93 .8)"/>
+    <use xlink:href="#stand" transform="translate(657 373) scale(.83 .62)"/>
+    <use xlink:href="#stand" transform="translate(640 378) scale(.54 .3)"/>
+  </g>
+  <g fill="#192a6c">
+    <path d="M0 313h67l38 27 52 14 28 7 54 26 49 8-70 5 74 8L0 415Zm900-21-69 27-38 25-59 32-49 16 74 5-50 6 191 9Z"/>
+    <use xlink:href="#stand" transform="translate(736 377) scale(1.04 1.19)"/>
+    <use xlink:href="#stand" transform="translate(702 389) scale(.67 .47)"/>
+    <use xlink:href="#stand" transform="translate(795 353) scale(1.68 1.8)"/>
+    <use xlink:href="#stand" transform="translate(6 342) scale(1.9 2)"/>
+    <use xlink:href="#stand" transform="translate(108 367) scale(1.16 1.44)"/>
+    <use xlink:href="#stand" transform="translate(170 386) scale(1.08 .88)"/>
+    <use xlink:href="#stand" transform="translate(221 393) scale(.68 .65)"/>
+  </g>
+  <g fill="#b1ceff" opacity=".75">
+    <path d="m25 423 156-4 80 5-87 3Zm181 17 123-5-15 4Zm83-21 93-3-48 6ZM42 489l93-6 30 5Zm176 1 101-3-35 6Zm376-65 71-5 22 4Zm58 25 176-4-122 9Zm54 26 67-4 51 4Zm-52 34 115-5-17 5Zm-531 23 191-6-37 6Zm175 29 77-6-24 5Z"/>
+  </g>
+  <path fill="#203e97" opacity=".42" d="m0 559 184-8-34 7 139 4-205 5ZM35 629l225-11 13 6 133 5-313 3Zm573-73 173-6-36 9Zm-13 99 296-12 9 7-196 8Z"/>
+
+  <!-- The mast, jib and mainsail echo the Harbor mark. -->
+  <path fill="#223a91" opacity=".6" d="m338 504 174-4 2 3 47 4-122 7 36 3-96 2 48-5-97-2 63-4Z"/>
+  <path fill="#fff7ee" opacity=".65" d="m395 523 110-5-34 8 32 2-105 2 24-5Zm28 16 67-4-19 5 18 4-77-2Zm4 14 50-2-24 6Zm19 14 41 1-23 4Zm-17 19 38-3-14 5Z"/>
+  <path fill="#233574" d="M453 336h3v144h-3Z"/>
+  <path fill="#ff5f39" d="M453 338q-14-6-34 5 16-2 34 5Z"/>
+  <path fill="none" stroke="#5b527d" stroke-width="1.3" d="m454 345-78 133m79-127 56 127"/>
+  <path fill="#fff" d="M450 349c-21 39-54 79-69 117q31-7 69-2Z"/>
+  <path fill="#dbe4ff" d="M450 349c-20 39-48 83-57 112q25-4 57 3-40-3-69 2Z"/>
+  <path fill="url(#sail)" d="M460 355q43 58 41 110-20-5-41-3Z"/>
+  <path fill="#fff" d="M460 355q37 54 34 106l7 4q1-55-41-110Z"/>
+  <path fill="#ffc089" d="M459 465h45v3h-45Z"/>
+  <path fill="#f6f0dc" d="m406 481 8-10h57l8 10Z"/>
+  <path fill="#273979" d="m418 473-3 4h11l1-4Zm13 0-1 4h10v-4Zm13 0v4h6v-4Zm17 0v4h9l-2-4Z"/>
+  <path fill="#172453" d="M357 474q62 12 163 3l-15 20-113 2q-22-3-35-25Z"/>
+  <path fill="#ff8558" d="M359 477q75 13 159 3l-3 5q-91 7-152-3Z"/>
+  <path fill="#ffefd2" d="m315 494 77 2 24 4-68-2 21 4-78-4Zm164 3 71-6-31 6 61 1-70 4Z"/>
+  <path fill="#c5dcff" d="m227 507 107-3-24 5Zm365 1 84-8-33 7Z"/>
+</svg>
