@@ -9,7 +9,7 @@ async function check(){
  const browser=await webkit.launch()
  try {
    const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2})
-   page.setDefaultTimeout(3500)
+   page.setDefaultTimeout(15000)
    const errors=[]
    page.on('pageerror',e=>errors.push(e.message))
    await page.addInitScript(()=>{

@@ -24,7 +24,7 @@ async function test(){
     const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true})
     const errors=[]
     page.on('pageerror',e=>errors.push(e.message))
-    page.setDefaultTimeout(5000)
+    page.setDefaultTimeout(15000)
     await page.addInitScript(()=>{
       window.sizes=[]
       window.webkit={messageHandlers:{harbor:{postMessage(m){

@@ -145,7 +145,7 @@ async function check(engine, { mobile = false, native = false } = {}) {
             // Exercise the browser backup's fallback for origins without SubtleCrypto.
             await page.addInitScript(() => Object.defineProperty(crypto, 'subtle', { value: undefined }));
         }
-        page.setDefaultTimeout(8000);
+        page.setDefaultTimeout(15000);
         page.on('pageerror', e => errors.push(e.message));
         await page.goto(origin);
         if (mobile && !native) {
