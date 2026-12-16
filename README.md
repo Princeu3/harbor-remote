@@ -1,8 +1,8 @@
 # Harbor Remote
 
-Control a Mac from an iPhone or iPad using macOS Screen Sharing over Tailscale. Harbor is free to use, with no Harbor account, subscription, hosted relay or analytics. You supply your own Mac, private network and Mac login.
+Control a Mac from an iPhone or iPad using macOS Screen Sharing over Tailscale. Harbor is free to use, with no Harbor account, subscription or analytics. The iOS app connects directly to your Mac. You supply your own Mac, private network and Mac login.
 
-[**Publish a TestFlight build**](TESTFLIGHT.md) · [Set up the optional browser client](Bridge/README.md) · [Privacy](PRIVACY.md) · [Contribute](CONTRIBUTING.md)
+[**Publish a TestFlight build**](TESTFLIGHT.md) · [Set up the optional browser client](Bridge/README.md) · [Private Railway backup](Railway/README.md) · [Privacy](PRIVACY.md) · [Contribute](CONTRIBUTING.md)
 
 <p align="center">
   <img src="docs/iphone.png" width="285" alt="Harbor asking for a Mac address and credentials">
@@ -28,6 +28,10 @@ The viewer is already bundled. You only need Node if you want to edit it, run th
 
 **Verify your destination first.** Harbor checks IPv4 format and the 100.64.0.0/10 range. It cannot verify that a VPN is active or that the address belongs to your Mac. Use a trusted Tailscale connection and confirm the peer. The Screen Sharing stream relies on the private network for transport protection. Never expose Screen Sharing or the web bridge to the public internet. Each user connects independently. Installing Harbor does not grant access to another user’s Mac.
 
+## Optional browser backups
+
+Use the [local bridge](Bridge/README.md) on your Mac or host [your own private Railway backup](Railway/README.md). The Railway service works independently of the local web bridge. It needs your Mac online with Tailscale and Screen Sharing enabled. Each installation has its own device allowlist. Railway hosting can cost money.
+
 ## Controls
 
 | Task | Action |
@@ -52,4 +56,4 @@ The viewer is already bundled. You only need Node if you want to edit it, run th
 
 ## Project and licensing
 
-Original Harbor code and artwork are available under the [MIT license](LICENSE). The bundled viewer includes [noVNC 1.7.0](https://github.com/novnc/noVNC/tree/v1.7.0) under MPL 2.0, pako and other separately licensed components. See [notices](Client/NOTICE.txt) and the reproducible [build and modifications](Client/build.mjs). The separate browser relay uses [ws](https://github.com/websockets/ws). Third-party names belong to their owners. Harbor is an independent project.
+Original Harbor code and artwork are available under the [MIT license](LICENSE). The bundled viewer includes [noVNC 1.7.0](https://github.com/novnc/noVNC/tree/v1.7.0) under MPL 2.0, pako and other separately licensed components. See [notices](Client/NOTICE.txt) and the reproducible [build and modifications](Client/build.mjs). The local browser relay uses [ws](https://github.com/websockets/ws). The optional Railway service uses [tsnet](https://github.com/tailscale/tailscale) and [coder/websocket](https://github.com/coder/websocket) under their own licenses. See the [Go dependencies](Railway/go.mod). Third-party names belong to their owners. Harbor is an independent project.

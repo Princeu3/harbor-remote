@@ -25,4 +25,6 @@ swiftc iOS/Harbor/MacAddress.swift Tests/address.swift -o "$TMPDIR/harbor-addres
 ./tools/check-archive.sh
 ```
 
+To test the optional Railway relay, run `./tools/package-railway.sh "$(mktemp -d)/harbor"` with the Go version in [Railway/go.mod](Railway/go.mod). The checks use a simulated desktop and require no Railway or Tailscale account. See the [private deployment guide](Railway/README.md) for live testing.
+
 Before reporting an issue, remove all identifying information. Never commit certificates, credentials, profiles, personal machine addresses, real desktop screenshots or Local.xcconfig. Use the offline desktop for screenshots. For sensitive reports use the repository’s private vulnerability reporting feature if enabled, or contact the distributor privately.

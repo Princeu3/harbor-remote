@@ -16,3 +16,9 @@ DerivedData/
 **/.env*
 node_modules/
 __pycache__/
+
+# Local Railway build and device state
+/Railway/harbor
+/Railway/tailscale/
+*.tsnet.state
+.railway/

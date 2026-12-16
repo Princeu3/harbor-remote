@@ -1,5 +1,7 @@
 # Optional browser backup
 
+For an independent Tailscale-only relay, see the [private Railway backup](../Railway/README.md).
+
 The iOS app connects directly. The bridge is for a browser and runs on the Mac you want to control. It forwards only to that Mac’s loopback Screen Sharing service at TCP 5900. There is no public Harbor server.
 
 ## Local test

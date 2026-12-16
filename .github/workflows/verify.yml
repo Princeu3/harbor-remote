@@ -37,3 +37,15 @@ jobs:
           persist-credentials: false
       - run: swiftc iOS/Harbor/MacAddress.swift Tests/address.swift -o "$RUNNER_TEMP/address" && "$RUNNER_TEMP/address"
       - run: ./tools/check-archive.sh
+  private-backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: Railway/go.mod
+          cache-dependency-path: Railway/go.sum
+      - run: ./tools/package-railway.sh "$RUNNER_TEMP/harbor-upload"
