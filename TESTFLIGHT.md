@@ -2,6 +2,23 @@
 
 The uploader signs with their own team and manages the App Store Connect record. Nobody needs to share an Apple password, private key, certificate, provisioning profile, Mac login or Tailscale invitation with the repository owner.
 
+## Required release coverage for iPhone and iPad
+
+Publish **one universal iOS build** to TestFlight for both device families. Keep **iPhone and iPad** selected as supported destinations on the Harbor target. Use the same bundle ID, app record and build number for both. Run `./tools/check-archive.sh` to verify the packaged device families and iPad orientations. Check that the signed upload also lists both families. Include both iPhone and iPad testers in the external group. Do not restrict an invitation to just one family.
+
+### What to Test
+
+> Install on an iPhone or iPad. Choose Try the demo, then switch between Fit, Fill and full screen. Pinch, pan, rotate and restore the controls. Try a live session on your own Mac. On iPad, check 1:1, resize the window and try an external keyboard or trackpad if available. Report the device model, OS version, orientation and steps. Omit addresses, passwords and private screen contents.
+
+### Required before calling the build tested
+
+- [ ] Install the same TestFlight build on a physical iPhone and iPad. Record model, OS, build number and results for each.
+- [ ] On iPad, test portrait, both landscape orientations, a narrow multitasking window and resizing during a session. Check that the keyboard leaves controls accessible.
+- [ ] Check the four-corner full-screen button, Fit, Fill, 1:1 on wide layouts, pinching, panning, and moving the floating toolbar. Check taps near each edge after rotation and zoom.
+- [ ] Test a real authorized Mac on each device. Confirm a pinch changes only the viewer. Check click, drag, scroll, typing, trackpad, Spotlight, Dock, View only and disconnect. Record external keyboard and pointer results separately.
+
+Simulator and web tests help catch layout issues. Leave hardware checks open until testers complete them.
+
 ## 1. Run the demo first
 
 Use a Mac with a current Xcode installation, an active Apple Developer Program team and App Store Connect access. Clone the whole repository.
@@ -12,14 +29,14 @@ cd harbor-remote
 open iOS/Harbor.xcodeproj
 ```
 
-Choose the **Harbor** scheme and an iPhone simulator. Run and tap **Try the demo**. Test the Dock, keyboard, Spotlight, Trackpad, View only and Disconnect. The demo is entirely local. Test a real connection to a Mac you control before release. See the [live checklist](#live-checklist).
+Choose the **Harbor** scheme. Run on both an iPhone simulator and an iPad simulator. Run and tap **Try the demo**. Test the Dock, keyboard, Spotlight, Trackpad, View only and Disconnect. The demo is entirely local. Test a real connection to a Mac you control before release. See the [live checklist](#live-checklist).
 
 ## 2. Configure signing locally
 
 Choose a unique reverse-DNS bundle ID under your control. The checked-in org.example identifier is for simulator development. In the repository root, replace the example arguments with your own values.
 
 ```sh
-./tools/configure-signing.sh YOURTEAMID com.yourdomain.harborremote 3
+./tools/configure-signing.sh YOURTEAMID com.yourdomain.harborremote 4
 open iOS/Harbor.xcodeproj
 ```
 

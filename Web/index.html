@@ -44,15 +44,33 @@
 </section>
 </main>
 <section id="session" hidden>
-<div class="bar"><span class="dot"></span><span id="peer">Mac</span><span class="spacer"></span><button id="view" aria-pressed="false">View only</button><button id="disconnect">Disconnect</button></div>
+<div class="bar">
+<div class="connection"><span class="dot"></span><span id="peer">Mac</span></div>
+<div class="lens" role="group" aria-label="Display size">
+<button id="zoomOut" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<button id="fit" aria-pressed="true">Fit</button>
+<button id="fill" aria-pressed="false">Fill</button>
+<button id="pixels" aria-label="Actual size" aria-pressed="false">1:1</button>
+<button id="zoomIn" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+</div>
+<button id="expand" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg><span>Full screen</span></button>
+<button id="view" aria-pressed="false" aria-label="View only"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>View only</span></button>
+<button id="disconnect" aria-label="Disconnect"><svg viewBox="0 0 24 24"><path d="M12 3v9m-5-7a9 9 0 1 0 10 0"/></svg><span>Disconnect</span></button>
+</div>
+<div id="floating">
+<button id="quickFit">Fit</button><button id="restore" aria-label="Exit full screen"><svg viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></svg></button>
+</div>
 <div id="stage"><div id="display"></div><div id="pad" hidden></div>
-<svg id="point" viewBox="0 0 23 30" hidden><path d="M2 2L2 25L8 19L13 29L18 26L13 17H22Z" fill="white" stroke="#101420" stroke-width="1.5"/></svg></div>
+<svg id="point" viewBox="0 0 23 30" hidden><path d="M2 2L2 25L8 19L13 29L18 26L13 17H22Z" fill="white" stroke="#101420" stroke-width="1.5"/></svg>
+<div id="hint" hidden>Pinch to zoom · Drag to pan</div>
+<div id="hud" hidden><div id="map"><div id="visible"></div></div><span id="scale"></span></div>
+</div>
 <section id="tray" class="tray" hidden>
 <div class="row"><strong>Dock</strong><select id="dockEdge" aria-label="Dock position"><option value="bottom">Bottom</option><option value="left">Left</option><option value="right">Right</option></select><button id="size" aria-label="Toggle Dock magnification">2×</button><span class="spacer"></span><button id="left" aria-label="Scroll Dock left">‹</button><button id="right" aria-label="Scroll Dock right">›</button><button id="closeDock">Done</button></div>
 <div id="strip"><canvas id="dockImage" aria-label="Magnified live Dock. Swipe sideways and tap an app."></canvas></div>
 </section>
 <div id="extras" class="tools extra" hidden>
-<button id="center">Recenter</button><button id="rightClick">Right click</button><button id="pan" aria-pressed="false">Pan</button><button id="zoom">Fit</button><button id="switch" aria-label="Switch apps">⌘ Tab</button><button id="more" aria-label="Remote controls help">Help</button>
+<button id="center">Recenter</button><button id="rightClick">Right click</button><button id="pan" aria-pressed="false">Pan</button><button id="switch" aria-label="Switch apps">⌘ Tab</button><button id="more" aria-label="Remote controls help">Help</button>
 </div>
 <div id="keys" class="tools extra" hidden>
 <button data-key="65307">esc</button><button data-key="65289">tab</button><button data-mod="65515" aria-label="Command" aria-pressed="false">⌘</button><button data-mod="65507" aria-pressed="false">ctrl</button>
@@ -86,8 +104,11 @@
 <h3>Open an app</h3>
 <p>Tap Dock, choose its edge and swipe to an icon. Tap the magnification button to change the crop. For a hidden Dock, move the pointer to the screen edge first.</p>
 <p>Or tap Spotlight, type an app name and press Go. Spotlight uses ⌘ Space on your Mac.</p>
+<h3>See more of your Mac</h3>
+<p>Fit shows the whole Mac. Fill covers the available space and crops the edges. Pinch or tap + and − to zoom. When zoomed, drag with one finger to look around and tap to click. Use two fingers to scroll.</p>
+<p>Tap the four corners for full screen. Drag the floating controls to any corner. Tap the inward corners to restore the toolbars. On iPad, 1:1 shows one Mac pixel per screen point. With a mouse, choose More → Pan to move around.</p>
 <h3>Move and type</h3>
-<p>Tap to click. In Trackpad mode, slide to move the pointer and tap to click. Two fingers scroll. Tap More for zoom, pan, recenter and app switching.</p>
+<p>Tap to click. In Trackpad mode, slide to move the pointer and tap to click. Two fingers scroll. Tap More for pan, recenter and app switching.</p>
 <p>Swipe the keyboard toolbar for Find, Address and Paste. Paste uses your Mac’s clipboard. View only blocks remote input.</p>
 <h3>Privacy</h3>
 <p>Use only with a trusted Mac over an active private VPN. The address alone cannot prove a device’s identity. Screen Sharing can show your activity on the Mac’s display. Harbor has no analytics or cloud accounts. Saved Macs stay in local app preferences. Remove them in Saved Macs.</p>

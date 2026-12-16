@@ -2,7 +2,7 @@
   "name": "harbor-tests",
   "version": "1.0.0",
   "scripts": {
-    "test": "node onboarding.cjs && node desktop.cjs"
+    "test": "node onboarding.cjs && node viewport.cjs && node desktop.cjs"
   },
   "keywords": [],
   "author": "",

@@ -10,6 +10,12 @@ Control a Mac from an iPhone or iPad using macOS Screen Sharing over Tailscale. 
   <img src="docs/dock.png" width="285" alt="Magnified Dock showing apps in Harbor’s offline demo">
 </p>
 
+## iPhone and iPad
+
+Harbor 2.1 targets both in one app. Distributors should use the [universal TestFlight checklist](TESTFLIGHT.md#required-release-coverage-for-iphone-and-ipad) and verify the same build on both devices.
+
+![Harbor on an iPad in landscape, showing the offline practice desktop](docs/ipad.png)
+
 ## Try it in Xcode
 
 1. Clone or download the **whole repository**. The Xcode project includes the adjacent Web folder.
@@ -36,11 +42,14 @@ Use the [local bridge](Bridge/README.md) on your Mac or host [your own private R
 
 | Task | Action |
 | --- | --- |
+| Full screen | Tap the four corners to hide the bars. Drag the floating controls to any corner. Tap the inward corners to restore the bars. |
+| Fit or Fill | Fit keeps every edge visible. Fill covers the window and crops the edges. A wider layout also offers 1:1 for one Mac pixel per screen point. |
+| Zoom and pan | Pinch or use − and +. Drag with one finger when enlarged. Tap to click, use two fingers to scroll. With Trackpad on, one finger moves the pointer. |
 | Open an app | Tap Dock. Select the edge that matches your Mac. Swipe the live strip and tap an icon. Wider includes more of the screen. |
 | Search | Tap Spotlight, type a name and press Go. The Mac must use Command-Space for Spotlight. |
 | Point precisely | Tap Trackpad. Slide a finger to move, tap to click and scroll with two fingers. Tap Trackpad again for direct input. |
 | Send shortcuts | Tap Keyboard. Swipe the keys for arrows, Find, Address, Copy, Paste and Undo. Paste uses the Mac clipboard. |
-| Navigate | More includes zoom, pan, recenter, right-click and app switching. |
+| Navigate | More includes mouse panning, recenter, right-click and app switching. |
 | Observe | View only blocks remote input. The Mac’s physical screen can remain visible to others. |
 
 ![Harbor practice desktop in landscape](docs/practice.png)
@@ -52,7 +61,7 @@ Use the [local bridge](Bridge/README.md) on your Mac or host [your own private R
 - If sign-in fails, verify your local Mac account and sharing permissions. Each credential must fit in 63 UTF-8 bytes for this authentication method.
 - The Dock tool magnifies a live screen region. Reveal a hidden Dock first. Side Docks appear rotated in the strip. Display arrangements can affect alignment.
 - No audio, file transfer, privacy curtain, unattended configuration or remote wake. Demo apps simulate input and do not access real files or accounts.
-- Validation covers offline RFB fixtures, web controls, the iPhone simulator and unsigned iOS packaging. Live-device acceptance remains a release step.
+- Validation covers offline RFB fixtures, web controls, iPhone and iPad simulators and unsigned iOS packaging. Live-device acceptance remains a release step.
 
 ## Project and licensing
 

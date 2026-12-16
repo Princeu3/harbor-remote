@@ -5,6 +5,7 @@ import WebKit
 /// The native transport is restricted to user-selected Tailscale IPv4 addresses and the bundled page.
 @MainActor
 final class DesktopBridge: NSObject, WKNavigationDelegate, WKScriptMessageHandler {
+    var setImmersive: ((Bool) -> Void)?
     private let library = MacLibrary()
     private static let port: NWEndpoint.Port = 5900
     private static let index = Bundle.main.url(forResource: "index", withExtension: "html", subdirectory: "Web")
@@ -81,6 +82,8 @@ final class DesktopBridge: NSObject, WKNavigationDelegate, WKScriptMessageHandle
               let id = body["id"] as? String, !id.isEmpty, id.utf8.count <= 128,
               let type = body["type"] as? String else { return }
         switch type {
+        case "fullscreen":
+            if let enabled = body["enabled"] as? Bool { setImmersive?(enabled) }
         case "library", "save", "forget":
             if type != "library" { library.update(body, deleting: type == "forget") }
             web?.callAsyncJavaScript("window.harborProfiles(profiles)", arguments: ["profiles": library.profiles],

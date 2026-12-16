@@ -1,3 +1,4 @@
+import { viewport } from './viewport.js'
 import { practice } from './demo.js'
 import { library, validAddress } from './library.js'
 import notices from './NOTICE.txt'
@@ -67,6 +68,7 @@ function busy(value){
   $('connect').classList.toggle('busy',value)
 }
 function end(message=''){
+  camera.stop()
   closeControls()
   clearTimeout(timer)
   const current=client
@@ -131,7 +133,7 @@ function showSession(name){
   $('dockEdge').value='bottom'
   wide=demo
   $('size').textContent=wide?'Zoom':'Wider'
-  resetMods();resetZoom();initControls()
+  resetMods();camera.start();initControls()
   sizeSession();client.focus({preventScroll:true})
 }
 $('demo').onclick=()=>{
@@ -214,7 +216,7 @@ input.oninput=e=>{
 }
 function controlAccess(){
   for(const id of ['dock','track','search','keyboard','rightClick','switch'])$(id).disabled=client.viewOnly
-  $('center').disabled=!tracking
+  $('center').disabled=false
   pressed('view',client.viewOnly)
 }
 $('view').onclick=()=>{
@@ -224,30 +226,11 @@ $('view').onclick=()=>{
   focusDesktop()
 }
 const stage=$('stage'),display=$('display')
-let zoom=1,pan=false,x=0,y=0,drag
-function layout(){
-  const clamp=(n,limit)=>Math.max(-limit,Math.min(limit,n))
-  x=clamp(x,stage.clientWidth*(zoom-1)/2)
-  y=clamp(y,stage.clientHeight*(zoom-1)/2)
-  // Size the actual noVNC viewport so pointer coordinates stay accurate.
-  display.style.width=display.style.height=zoom*100+'%'
-  display.style.left='calc('+((1-zoom)*50)+'% + '+x+'px)'
-  display.style.top='calc('+((1-zoom)*50)+'% + '+y+'px)'
-  display.style.pointerEvents=pan?'none':'auto'
-  $('zoom').textContent=zoom===1?'Fit':zoom+'×'
-  pressed('pan',pan);positionPointer()
-}
-function resetZoom(){zoom=1;x=y=0;pan=false;drag=null;layout()}
-$('zoom').onclick=()=>{zoom=zoom===1?2:zoom===2?3:1;if(zoom===1)resetZoom();else layout();focusDesktop()}
-$('pan').onclick=()=>{setTrack(false);if(zoom===1)zoom=2;pan=!pan;layout();focusDesktop()}
-stage.onpointerdown=e=>{
-  if(!pan)return
-  stage.setPointerCapture(e.pointerId)
-  drag={x:e.clientX-x,y:e.clientY-y,id:e.pointerId}
-}
-stage.onpointermove=e=>{if(pan&&drag?.id===e.pointerId){x=e.clientX-drag.x;y=e.clientY-drag.y;layout()}}
-stage.onpointerup=stage.onpointercancel=()=>drag=null
-new ResizeObserver(()=>{if(online){layout();requestAnimationFrame(positionPointer)}}).observe(stage)
+const camera=viewport({
+  native,active:()=>online,frame:()=>frame(),pointer:positionPointer,
+  point,clickAt,tracking:()=>({on:tracking,position:[px,py]}),
+  focus:focusDesktop,follow:setTrack,prepare(){input.blur();closeDock();options(false)}
+})
 
 // Dock and trackpad coordinates are framebuffer pixels. Keep the conversion
 // here, separate from the scaled view, to make even the last row clickable.
@@ -261,6 +244,7 @@ function point(x,y,mask=0){
   py=clamp(Math.floor(y),0,c.height-1)
   if(demo)client.pointer(px,py,mask)
   else RFB.messages.pointerEvent(client._sock,px,py,mask)
+  if(tracking)camera.reveal(px,py)
   positionPointer()
 }
 function clickAt(x,y,mask=1){
@@ -275,7 +259,7 @@ function positionPointer(){
 function center(){
   const c=frame()
   if(!c)return
-  x=0;y=0;layout()
+  camera.center()
   px=c.width/2;py=c.height/2
   if(tracking)point(px,py)
 }
@@ -322,7 +306,7 @@ $('closeDock').onclick=closeDock
 $('dock').onclick=()=>{
   if(!$('tray').hidden){closeDock();return}
   if(client.viewOnly)return
-  input.blur();options(false);setTrack(false);resetZoom()
+  input.blur();options(false);setTrack(false)
   $('tray').hidden=false;pressed('dock',true)
   paintDock();dockTimer=setInterval(paintDock,120)
 }
@@ -345,7 +329,7 @@ function setTrack(value){
   tracking=value;fingers.clear();gesture=null
   $('point').hidden=pad.hidden=!value
   pressed('track',value)
-  if(value){pan=false;layout();positionPointer()}
+  if(value){camera.direct();positionPointer()}
   if(client)controlAccess()
 }
 $('track').onclick=()=>{
@@ -355,7 +339,7 @@ $('track').onclick=()=>{
   if(tracking)point(px,py)
 }
 pad.onpointerdown=e=>{
-  if(!tracking)return
+  if(!tracking||e.pointerType==='touch')return
   pad.setPointerCapture(e.pointerId)
   fingers.set(e.pointerId,[e.clientX,e.clientY])
   if(fingers.size===1)gesture={started:Date.now(),moved:0,count:1,scroll:0}
@@ -378,6 +362,7 @@ pad.onpointermove=e=>{
   }
 }
 pad.onpointerup=e=>{
+  if(e.pointerType==='touch')return
   fingers.delete(e.pointerId)
   if(!gesture||fingers.size)return
   if(gesture.moved<=5)clickAt(px,py,gesture.count>1||Date.now()-gesture.started>500?4:1)

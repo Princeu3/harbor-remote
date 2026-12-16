@@ -7,6 +7,7 @@ const { readFile } = require('node:fs/promises');
 const { createServer } = require('node:http');
 const { resolve, extname, sep } = require('node:path');
 const { setTimeout: delay } = require('node:timers/promises');
+const { gestures, pinch, pan } = require('./viewport.cjs');
 const { chromium, webkit } = require('playwright');
 const { WebSocketServer } = require('ws');
 
@@ -163,7 +164,23 @@ async function check(engine, { mobile = false, native = false } = {}) {
         assert.ok(seen.ard && seen.frame);
         const target = page.locator('#display canvas').first();
         if (mobile) {
-            await target.tap();
+            if (native) await page.setViewportSize({width:1194,height:834});
+            await page.tap('#fit');
+            await delay(100);
+            const before=await target.boundingBox();
+            await gestures(page,'#display canvas',pinch);
+            await gestures(page,'#display canvas',pan);
+            await delay(150);
+            const after=await target.boundingBox();
+            assert.ok(Math.abs(after.width/before.width-2)<0.02);
+            assert.ok(!seen.clicks&&!seen.keys,'Pinch and pan are local');
+            const stage=await page.locator('#stage').boundingBox();
+            const u=stage.x+stage.width/2, v=stage.y+stage.height/2;
+            await page.touchscreen.tap(u,v);
+            await delay(120);
+            assert.ok(Math.abs(seen.lastPoint[0]-(u-after.x)*width/after.width)<5,'Zoomed tap horizontal mapping');
+            assert.ok(Math.abs(seen.lastPoint[1]-(v-after.y)*height/after.height)<5,'Zoomed tap vertical mapping');
+            await page.tap('#fit');
             await page.tap('#keyboard');
             await page.keyboard.insertText('a');
             await page.tap('#keyboard');

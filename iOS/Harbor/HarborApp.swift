@@ -3,13 +3,14 @@ import WebKit
 
 @main
 struct HarborApp: App {
+    @State private var immersive = false
     @Environment(\.scenePhase) private var phase
 
     var body: some Scene {
         WindowGroup {
             ZStack {
                 Color("LaunchBackground").ignoresSafeArea()
-                DesktopView()
+                DesktopView(immersive: $immersive)
                     .ignoresSafeArea(.container)
                 // Obscure the entire remote display before iOS snapshots the window.
                 if phase != .active {
@@ -22,12 +23,22 @@ struct HarborApp: App {
                 }
             }
             .preferredColorScheme(.light)
+            .statusBarHidden(immersive)
+            .persistentSystemOverlays(immersive ? .hidden : .automatic)
+            .onChange(of: phase) { _, state in
+                if state == .background { immersive = false }
+            }
         }
     }
 }
 
 private struct DesktopView: UIViewRepresentable {
-    func makeCoordinator() -> DesktopBridge { DesktopBridge() }
+    @Binding var immersive: Bool
+    func makeCoordinator() -> DesktopBridge {
+        let bridge = DesktopBridge()
+        bridge.setImmersive = { immersive = $0 }
+        return bridge
+    }
 
     func makeUIView(context: Context) -> WKWebView {
         let config = WKWebViewConfiguration()

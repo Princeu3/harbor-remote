@@ -162,3 +162,53 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
  .computer{display:none}
 }
 @media(max-width:359px){#session .bar button{padding-inline:6px;font-size:12px}.dot{margin:0}#session .row{gap:0;padding:0 3px}}
+
+/* Keep every display action reachable, including a narrow iPad window. */
+#session .bar{flex:none;background:#171e2f;color:#edf2ff;gap:8px;padding:calc(var(--safe) + 6px) max(10px, env(safe-area-inset-right)) 6px max(10px, env(safe-area-inset-left))}
+.connection,.lens,#floating{display:flex;align-items:center}
+.connection{gap:10px;min-width:0;flex:1}
+.connection .dot{flex:none;background:#5de3ac}
+.lens{border-radius:13px;background:#0e1422;padding:2px}
+#session .bar button,#floating button{min-width:44px;min-height:44px;background:transparent;border-radius:11px;gap:7px;white-space:nowrap;padding-inline:10px;font-size:14px}
+#session .bar button[aria-pressed=true]{background:#405adb;color:white}
+#session .bar #disconnect{color:#ffaaaa;background:#422b36}
+#session .bar #view,#session .bar #expand{background:#293248}
+#session .bar #view[aria-pressed=true]{background:#405adb}
+#session .bar button:disabled{opacity:.4}
+#floating{display:none;position:absolute;z-index:5;top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));border:1px solid #ffffff33;background:#11192de8;box-shadow:0 3px 16px #0003;border-radius:24px;overflow:hidden}
+#floating,#floating button{touch-action:none}
+#floating svg{pointer-events:none}
+#floating.west{right:auto;left:max(12px,env(safe-area-inset-left))}
+#floating.south{top:auto;bottom:max(14px,env(safe-area-inset-bottom))}
+#hint{position:absolute;top:calc(50% + var(--image-half) + 24px);width:100%;text-align:center;color:#a7b2ca;pointer-events:none;font-size:14px}
+#floating button:first-child{min-width:53px}
+#floating button:last-child{border-left:1px solid #ffffff24;border-radius:0}
+#session.immersive .bar,#session.immersive .primary{display:none}
+#session.immersive #floating{display:flex}
+#session.immersive #stage{margin:0}
+#hud{position:absolute;display:flex;align-items:center;gap:10px;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);pointer-events:none;background:#11192de8;padding:9px 14px;border-radius:16px;color:white;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;box-shadow:0 3px 16px #0003}
+#map{position:relative;width:52px;max-height:44px;border-radius:3px;background:#ffffff40;overflow:hidden}
+#visible{position:absolute;border:1.5px solid white;background:#94aaff80;border-radius:2px}
+#display>div{overflow:hidden!important}
+#display{inset:auto}
+#stage{overscroll-behavior:none}
+@media(max-width:869px){#session .bar button span{display:none}}
+@media(max-width:589px){
+ .connection,#session .bar #pixels{display:none}
+ #session .bar{justify-content:space-between;gap:3px;padding-inline:max(6px,env(safe-area-inset-left)) max(6px,env(safe-area-inset-right))}
+ #session .bar button{padding-inline:5px}
+ .lens{flex:1;max-width:260px}
+ .lens button{flex:1}
+}
+@media(max-width:344px){
+ #session .bar button{min-width:38px}
+}
+@media(orientation:landscape) and (max-height:500px){
+ #session .bar{padding-block:2px}
+ #session .bar button{min-height:38px}
+}
+@media(min-width:760px) and (min-height:520px){
+ #session .primary{grid-template-columns:repeat(5,minmax(0,148px));justify-content:center}
+ #session .primary button{flex-direction:row;gap:9px;min-height:48px;font-size:15px}
+ #session .bar{padding-inline:max(18px,env(safe-area-inset-left)) max(18px,env(safe-area-inset-right))}
+}
